@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Employee Form</title>
+<link rel="stylesheet" type="text/css" th:href="@{/style.css}">
+</head>
+<body>
+	<h1>Employee Form</h1>
+	
+	<form th:action="@{/save}" th:object="${employee}" method="post">
+		<input type="hidden" th:field="*{id}" />
+		
+		<div>
+			<label>First Name:</label> 
+			<input type="text" th:field="*{firstName}" required />
+		</div>
+		<div>
+			<label>Last Name: </label> 
+			<input type="text" th:field="*{lastName}" required />
+		</div>
+		<div>
+			<label>Email:</label> 
+			<input type="email" th:field="*{email}" required />
+		</div>
+		<div>
+			<label>Image URL:</label> 
+			<input type="text" th:field="*{imageUrl}" required />
+		</div>
+		<div>
+			<!-- FIXED: Removed the stray 'I' -->
+			<label>Salary:</label> 
+			<input type="number" th:field="*{salary}" required />
+		</div>
+		
+		<div>
+			<label>Department:</label> 
+			<select th:field="*{department.id}">
+				<!-- FIXED: Connected th:value and removed the extra 'option>' -->
+				<option th:each="department : ${departments}" 
+						th:value="${department.id}" 
+						th:text="${department.name}"></option>
+			</select> 
+			
+			<!-- FIXED: Switched to th:href and removed empty style tag -->
+			<a class="button" th:href="@{/departments/add}">Create New Department</a>
+		</div>
+		
+		<div>
+			<button type="submit">Save</button>
+		</div>
+	</form>
+	
+	<br>
+	<a class="button" th:href="@{/}">Back to Employee List</a>
+
+</body>
+</html>
